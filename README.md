@@ -50,6 +50,66 @@ Como parte del proceso de automatización y análisis de datos, se sugiere el us
 
 ---
 
+### 🐍 Script de Automatización OSINT (`osint_tool.py`)
+
+```python
+from googlesearch import search
+import time
+
+def ejecutar_dork(query, num_results=10):
+    print(f"\n--- Buscando: {query} ---")
+    try:
+        # Pausa para evitar bloqueos de Google (Rate Limiting)
+        for i, resultado in enumerate(search(query, num_results=num_results, lang="es"), 1):
+            print(f"{i}. {resultado}")
+            time.sleep(2) 
+    except Exception as e:
+        print(f"Error en la búsqueda: {e}")
+
+if __name__ == "__main__":
+    # Datos de entrada basados en el informe académico
+    nombre_objetivo = "Victor Manuel Sanchez Ramirez"
+    
+    # Lista de Dorks definidos en la metodología del proyecto
+    dorks = [
+        f'allintext:"{nombre_objetivo}" site:gov.co',
+        f'"{nombre_objetivo}" filetype:pdf',
+        f'intitle:"{nombre_objetivo}"',
+        f'site:ramajudicial.gov.co "{nombre_objetivo}"'
+    ]
+
+    print(f"Iniciando auditoría de huella digital para: {nombre_objetivo}")
+    
+    for dork in dorks:
+        ejecutar_dork(dork)
+```
+
+---
+
+## 🚀 Instalación y Uso
+
+Si deseas replicar la fase de recolección de datos de este estudio, sigue estos pasos:
+
+1.  **Clonar el repositorio:**
+    ```bash
+    git clone https://github.com/tu-usuario/nombre-repo.git
+    cd nombre-repo
+    ```
+
+2.  **Instalar dependencias:**
+    ```bash
+    pip install googlesearch-python
+    ```
+
+3.  **Ejecutar el script de auditoría:**
+    ```bash
+    python osint_tool.py
+    ```
+
+> **Advertencia Legal:** Este script tiene fines exclusivamente académicos y de autoprotección. El uso de técnicas OSINT debe respetar siempre el marco legal de protección de datos y privacidad.
+
+---
+
 ## 📝 Conclusión Principal
 > "La seguridad digital es como lavarse los dientes; es un hábito diario de cuidar lo que compartimos."
 Este ejercicio demuestra que la primera línea de defensa es el criterio propio y la capacidad de cerrar las puertas que la tecnología deja abiertas involuntariamente.
