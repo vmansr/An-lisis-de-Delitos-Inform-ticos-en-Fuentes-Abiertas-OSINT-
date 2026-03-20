@@ -61,4 +61,3 @@ Este ejercicio demuestra que la primera línea de defensa es el criterio propio 
 
 ---
 
-¿Te gustaría que incluya también una sección de "Instalación" o "Uso" por si planeas subir algún script de Python que automatice estas búsquedas con Google Dorks?
